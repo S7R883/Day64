@@ -1,0 +1,189 @@
+/* Reset */
+*,::after,::before{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body{
+  margin: 0 20px;
+  background-color: #ffeae0;
+  font-family: Sans-Serif;
+}
+
+/* Navbar */
+.nav{
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  display: flex;
+  padding: 20px 0;
+  flex-wrap: wrap;
+}
+.nav ul{
+  display: flex;
+  list-style: none;
+}
+.nav ul li{
+  margin-right: 20px;
+}
+.nav ul li a{
+  text-decoration: none;
+  color: #000;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+button{
+  padding: 10px 20px;
+  font-weight:600;
+  cursor: pointer;
+  background-color: #ff511c;
+  border: none;
+  border-radius: 5px;
+}
+.nav .logo b{
+  color: #ff511c;
+}
+.signin{
+  background: transparent;
+  border: none;
+}
+.signup{
+  background-color: #ff511c;
+  color: #ffffff;
+  outline: none;
+  border: none;
+  border-radius:5px ;
+}
+
+/* Hero Section */
+.content{
+  display: grid;
+  grid-template-columns: 50% auto;
+  gap: 30px;
+  margin-top: 60px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+.content .content-left .info h2{
+  font-size: 50px;
+  margin-bottom: 20px;
+}
+.content .content-left .info p{
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+.content .content-right img{
+  width: 350px;
+  height: auto;
+  animation: rotate 10s linear infinite;
+}
+@keyframes rotate{
+  0%{ transform: rotate(0deg); }
+  100%{ transform: rotate(360deg); }
+}
+
+/* Category */
+.category{
+  width: 100%;
+  display: flex;
+  margin-bottom: 50px;
+  justify-content: center;
+}
+.category .list-items{
+  width: 100%;
+  margin-top:40px;
+}
+.category .list-items h3{
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 30px;
+  text-align: center;
+}
+.category .list-items .card-list{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+.category .card-list .card{
+  width: 100%;
+  height: auto;
+  padding: 10px;
+  border-radius: 10px;
+  background: #ffffff;
+  outline: 2px solid #faad96;
+  position: relative;
+}
+.category .card-list .card img{
+  width: 100px;
+  height:auto;
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 10px 20px #faad96;
+  border-radius: 50%;
+}
+.category .card .food-title h1{
+  text-align: center;
+  font-weight: bold;
+  font-size: 16px;
+  margin-top: 70px;
+}
+.category .card .desc-food p{
+  font-size: 13px;
+  text-align: center;
+  margin-bottom: 15px;
+}
+.category .card .price{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+}
+.category .card .price span .plus-icon{
+  color: #ff511c;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px){
+  body{ margin: 0 40px; }
+  .content{
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .content .content-right img{
+    width: 250px;
+    margin: 20px auto;
+  }
+}
+@media (max-width: 768px){
+  .nav ul{
+    display: none; /* إخفاء القائمة */
+    flex-direction: column;
+    background: #fff;
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  }
+  .nav.active ul{ display: flex; } /* تظهر عند الضغط */
+  .content .content-left .info h2{
+    font-size: 32px;
+  }
+  .content .content-left .info p{
+    font-size: 16px;
+  }
+}
+@media (max-width: 480px){
+  body{ margin: 0 15px; }
+  .content .content-left .info h2{ font-size: 26px; }
+  .content .content-left .info p{ font-size: 14px; }
+  .content .content-right img{ width: 200px; }
+  .signup, .signin{ font-size: 14px; padding: 6px 12px; }
+}
